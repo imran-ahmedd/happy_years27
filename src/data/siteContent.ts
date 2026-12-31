@@ -1,6 +1,8 @@
 // সব লেখা ও ছবি এই একটা ফাইল থেকেই বদলাও
 export const content = {
   startYear: 2024,
+  herName: '', // ওর নাম দাও, ওপেনিংয়ে সোনালি ধুলোয় ফুটবে
+  letterAudio: 'audio/letter.mp3',
   password: '2024',
   countdownTarget: '2027-01-01T00:00:00+06:00',
   gateNote: 'আমাদের গল্পের শুরু কোন বছরে? সেই বছরটাই লিখে প্রবেশ করো।',

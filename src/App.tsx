@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { MotionConfig, motion, useScroll } from 'motion/react';
 import { ChevronLeft, ChevronRight, Gift, Heart, Lock, Music, Pause, Smile, Sparkles, Sun, X } from 'lucide-react';
 import { content } from './data/siteContent';
 import Envelope from './components/Envelope';
 import Fireworks from './components/FireworksCanvas';
 import Photo from './components/Photo';
+import { Intro, Petals, useTapHearts } from './components/Effects';
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 const up = { hide: { opacity: 0, y: 34 }, show: { opacity: 1, y: 0, transition: { duration: 1.1 } } };
@@ -31,7 +32,15 @@ function useAudio(src: string) {
   }, [src]);
   const play = () => { audio.current?.play().catch(() => setState('off')); };
   const toggle = () => { if (audio.current?.paused) play(); else audio.current?.pause(); };
-  return { state, play, toggle };
+  const resume = useRef(false);
+  const duck = useCallback((on: boolean) => {
+    const a = audio.current;
+    if (!a) return;
+    a.volume = on ? 0.12 : 0.6;
+    if (on && !a.paused && a.volume > 0.5) { resume.current = true; a.pause(); } // iPhone ভলিউম কমাতে দেয় না
+    if (!on && resume.current) { resume.current = false; a.play().catch(() => {}); }
+  }, []);
+  return { state, play, toggle, duck };
 }
 
 function Gate({ onOpen }: { onOpen: () => void }) {
@@ -129,15 +138,18 @@ function Reasons() {
 export default function App() {
   const [unlocked, setUnlocked] = useState(() => { try { return sessionStorage.getItem('unlocked') === '1'; } catch { return false; } });
   const [run, setRun] = useState(0);
+  const [intro, setIntro] = useState(true);
+  useTapHearts();
   const music = useAudio('audio/background.mp3');
   const { scrollYProgress } = useScroll();
   const unlock = () => { try { sessionStorage.setItem('unlocked', '1'); } catch { /* storage বন্ধ থাকলেও চলবে */ } music.play(); setUnlocked(true); scrollTo(0, 0); };
   return (
     <MotionConfig reducedMotion="user">
-      {!unlocked ? <Gate onOpen={unlock} /> : <div key={run}>
+      {intro ? <Intro onDone={() => setIntro(false)} /> : !unlocked ? <Gate onOpen={unlock} /> : <div key={run}>
+        <Petals />
         <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
         <nav>{[['letter', 'চিঠি'], ['memories', 'স্মৃতি'], ['countdown', 'সময়'], ['finale', 'শেষ চমক']].map(([id, label]) => <button key={id} onClick={() => go(id)}>{label}</button>)}</nav>
-        <Hero /><Envelope /><Memories /><Countdown /><Reasons />
+        <Hero /><Envelope duck={music.duck} /><Memories /><Countdown /><Reasons />
         <section id="finale" className="screen finale">
           <Fireworks />
           <div className="final-text">
@@ -146,7 +158,7 @@ export default function App() {
               <p className="script">{content.finalWish}</p>
               <p>{content.finalNote}</p>
               <p className="hint">আকাশে ছোঁয়া দাও, একটা হৃদয় ফুটবে</p>
-              <button className="btn" onClick={() => { scrollTo(0, 0); setRun(run + 1); }}>Experience It Again</button>
+              <button className="btn" onClick={() => { scrollTo(0, 0); setRun(run + 1); setIntro(true); }}>Experience It Again</button>
             </Reveal>
           </div>
         </section>
