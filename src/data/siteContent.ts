@@ -29,9 +29,7 @@ export const content = {
     'ইতি',
     'তোমার ভালো থাকা চায় ব্যর্থ প্রেমিক',
   ],
-  signature: 
-    ' End your',
-    '— failed lover. Imran Ahmed',
+  signature: '— your failed lover. Imran Ahmed',
   photos: [1, 2, 3, 4, 5].map((n) => ({
     src: `images/memory-0${n}.webp`, alt: `আমাদের স্মৃতি ${n}`, date: '',
     caption: ['album cover', 'Your smile', 'The first photo you gave.', 'Your beautiful silence', 'That beautiful moment of yours'][n - 1],
