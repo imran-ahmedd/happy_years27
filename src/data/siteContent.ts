@@ -2,7 +2,7 @@
 export const content = {
   startYear: 2024,
   herName: 'Mishu Moon',
-  nameLine: 'আমার না পাওয়া একটি ভালোবাসা',
+  nameLine: 'আমার না পাওয়া একজন',
   letterAudio: 'audio/letter.mp3',
   password: '2024',
   countdownTarget: '2027-01-01T00:00:00+06:00',
@@ -29,7 +29,9 @@ export const content = {
     'ইতি',
     'তোমার ভালো থাকা চায় ব্যর্থ প্রেমিক',
   ],
-  signature: '— তোমার সেই ব্যর্থ প্রেমিক। ইমরান আহমেদ',
+  signature: 
+    ' End your',
+    '— failed lover. Imran Ahmed',
   photos: [1, 2, 3, 4, 5].map((n) => ({
     src: `images/memory-0${n}.webp`, alt: `আমাদের স্মৃতি ${n}`, date: '',
     caption: ['album cover', 'Your smile', 'The first photo you gave.', 'Your beautiful silence', 'That beautiful moment of yours'][n - 1],
