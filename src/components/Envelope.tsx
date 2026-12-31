@@ -39,7 +39,7 @@ export default function Envelope({ duck }: { duck: (on: boolean) => void }) {
             <div className={cls} onClick={open}>
               <div className="env-back" />
               <div className="env-paper">{content.letterTitle}</div>
-              <div className="env-front"><i className="l" /><i className="r" /><i className="b" /></div>
+              <div className="env-front"><i className="l" /><i className="r" /><i className="b" /><span className="signature to">For {content.herName}</span></div>
               <div className="env-flap"><div className="face out" /><div className="face in" /></div>
               <button className="seal" aria-label="সিল ভেঙে চিঠি খোলো"><Heart fill="currentColor" /></button>
             </div>

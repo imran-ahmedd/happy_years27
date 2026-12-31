@@ -1,7 +1,8 @@
 // সব লেখা ও ছবি এই একটা ফাইল থেকেই বদলাও
 export const content = {
   startYear: 2024,
-  herName: '', // ওর নাম দাও, ওপেনিংয়ে সোনালি ধুলোয় ফুটবে
+  herName: 'Mishu Moon',
+  nameLine: 'আমার আকাশের চাঁদ',
   letterAudio: 'audio/letter.mp3',
   password: '2024',
   countdownTarget: '2027-01-01T00:00:00+06:00',
@@ -9,7 +10,7 @@ export const content = {
   gateError: 'উঁহু, এই বছরটা নয়। আরেকবার মনে করে দেখো…',
   heading: 'Happy New Year 2027',
   heroLines: ['A little world, created just for you.', 'Some people make ordinary moments feel extraordinary.'],
-  letterTitle: 'To My Favorite Person',
+  letterTitle: 'To My Mishu Moon',
   letter: [
     'There are some feelings that words can never fully express, but I still wanted to try.',
     'নতুন বছর শুরুর আগে শুধু এটুকু জানাতে চাই, তুমি আমার কাছে খুব বিশেষ একজন।',

@@ -5,7 +5,8 @@ import { content } from './data/siteContent';
 import Envelope from './components/Envelope';
 import Fireworks from './components/FireworksCanvas';
 import Photo from './components/Photo';
-import { Intro, Petals, useTapHearts } from './components/Effects';
+import { Petals, useTapHearts } from './components/Effects';
+import Intro from './components/Intro';
 
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 const up = { hide: { opacity: 0, y: 34 }, show: { opacity: 1, y: 0, transition: { duration: 1.1 } } };
@@ -53,6 +54,7 @@ function Gate({ onOpen }: { onOpen: () => void }) {
       <motion.form key={tries} className="card" onSubmit={submit} initial={tries ? { x: 0 } : { opacity: 0, y: 30 }}
         animate={tries ? { x: [0, -14, 14, -8, 8, 0] } : { opacity: 1, y: 0 }} transition={{ duration: tries ? 0.45 : 1.2 }}>
         <Lock className="mx-auto gold" />
+        <p className="signature">For {content.herName}</p>
         <p>{content.gateNote}</p>
         <input type="password" inputMode="numeric" autoFocus maxLength={4} placeholder="••••" aria-label="গল্প শুরুর বছর" aria-invalid={tries > 0} value={value} onChange={(e) => setValue(e.target.value)} />
         <button className="btn">Enter Our Little World</button>
@@ -67,6 +69,8 @@ function Hero() {
     <header className="screen hero">
       <Particles />
       <motion.div className="relative" initial="hide" animate="show" transition={{ staggerChildren: 0.6 }}>
+        <motion.div variants={up} className="moon" />
+        <motion.div variants={up}><svg className="written" viewBox="0 0 640 190" role="img" aria-label={content.herName}><text x="320" y="130" textAnchor="middle">{content.herName}</text></svg></motion.div>
         <motion.h1 variants={up}>{content.heading}</motion.h1>
         {content.heroLines.map((l) => <motion.p key={l} variants={up} className="script">{l}</motion.p>)}
         <motion.button variants={up} className="btn mt-8" onClick={() => go('letter')}>Discover Your Surprise</motion.button>
@@ -112,7 +116,7 @@ function Countdown() {
   const units = [['Days', Math.floor(s / 86400)], ['Hours', Math.floor(s / 3600) % 24], ['Minutes', Math.floor(s / 60) % 60], ['Seconds', s % 60]] as const;
   return (
     <section id="countdown" className="block text-center">
-      {s === 0 ? <h2>A new chapter has begun. Happy New Year 2027!</h2> : <>
+      {s === 0 ? <h2>A new chapter has begun. Happy New Year 2027, {content.herName}!</h2> : <>
         <h2>Until our new year begins</h2>
         <div className="clock">{units.map(([label, v]) => <div key={label}><b>{String(v).padStart(2, '0')}</b>{label}</div>)}</div>
       </>}
@@ -154,6 +158,7 @@ export default function App() {
           <Fireworks />
           <div className="final-text">
             <Reveal>
+              <p className="signature gold-name">{content.herName}</p>
               <h2 className="huge">{content.heading}</h2>
               <p className="script">{content.finalWish}</p>
               <p>{content.finalNote}</p>
