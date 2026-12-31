@@ -2,7 +2,7 @@
 export const content = {
   startYear: 2024,
   herName: 'Mishu Moon',
-  nameLine: 'আমার না পাওয়া একজন',
+  nameLine: 'আমার না পাওয়া একটি চাঁদ',
   letterAudio: 'audio/letter.mp3',
   password: '2024',
   countdownTarget: '2027-01-01T00:00:00+06:00',
