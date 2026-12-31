@@ -162,7 +162,7 @@ export default function App() {
               <h2 className="huge">{content.heading}</h2>
               <p className="script">{content.finalWish}</p>
               <p>{content.finalNote}</p>
-              <p className="hint">আকাশে ছোঁয়া দাও, একটা হৃদয় ফুটবে</p>
+              <p className="hint">আকাশে ছোঁয়া দাও, তোমার ভালোবাসা ফুটে উঠবে</p>
               <button className="btn" onClick={() => { scrollTo(0, 0); setRun(run + 1); setIntro(true); }}>Experience It Again</button>
             </Reveal>
           </div>
