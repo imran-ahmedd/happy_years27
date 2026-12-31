@@ -32,14 +32,14 @@ export const content = {
   signature: '— তোমার সেই ব্যর্থ প্রেমিক। ইমরান আহমেদ',
   photos: [1, 2, 3, 4, 5].map((n) => ({
     src: `images/memory-0${n}.webp`, alt: `আমাদের স্মৃতি ${n}`, date: '',
-    caption: ['একটি প্রিয় মুহূর্ত', 'তোমার হাসি', 'আমাদের দিন', 'মনে রাখার মতো', 'আরও অনেক বাকি'][n - 1],
+    caption: ['album cover', 'Your smile', 'The first photo you gave.', 'Your beautiful silence', 'That beautiful moment of yours'][n - 1],
   })),
   reasons: [
     ['Your Beautiful Smile', 'তোমার হাসি দেখলে খারাপ দিনও ভালো হয়ে যায়।'],
     ['Your Kind Heart', 'তুমি যেভাবে অন্যের কথা ভাবো, সেটা সত্যিই সুন্দর।'],
     ['Your Beautiful Soul', 'তোমার ভেতরের মানুষটা আরও বেশি সুন্দর।'],
     ['The Little Things You Do', 'তোমার ছোট ছোট যত্নগুলো অনেক বড় হয়ে থাকে।'],
-    ['The Happiness You Bring', 'তুমি পাশে থাকলে সাধারণ সময়ও আনন্দের হয়।'],
+    ['A glance from you fills my heart.', 'তোমার একটা পলকে মনটা ভরে যায়'],
   ],
   finalWish: 'May this year bring you everything your heart quietly wishes for.',
   finalNote: 'তোমার নতুন বছরটা আলো, হাসি আর শান্তিতে ভরে উঠুক।',
